@@ -105,7 +105,6 @@ class AsyncRace:
             )
             raise CommandError
 
-        if self.race_channel is None or 
         # create the race thread
         self.race_thread = await self.race_channel.create_thread(
             name=self.name, message=None, type=discord.ChannelType.public_thread, reason="bot generated thread for async race")
