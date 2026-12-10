@@ -105,6 +105,7 @@ class AsyncRace:
             )
             raise CommandError
 
+        if self.race_channel is None or 
         # create the race thread
         self.race_thread = await self.race_channel.create_thread(
             name=self.name, message=None, type=discord.ChannelType.public_thread, reason="bot generated thread for async race")
@@ -153,13 +154,13 @@ class AsyncRace:
             race_str += "Async race has started. You have until this thread is closed to submit your time.\n"
         
         if (self.is_coop):
-            race_str += "To submit a time, use the command `?submit <time> <your_vod> <@teammate> <teammate_vod>`\n"
-            race_str += "To forfeit, use the command `?forfeit <@teammate>` or `?ff <@teammate>`. No vod is required for a forfeit.\n"
+            race_str += "To submit a time, use the command `/submit <time> <your_vod> <@teammate> <teammate_vod>`\n"
+            race_str += "To forfeit, use the command `/forfeit <@teammate>` or `?ff <@teammate>`. No vod is required for a forfeit.\n"
         else:
-            race_str += "To submit a time, use the command `?submit <time> <vod>`\n"
-            race_str += "To forfeit, use the command `?forfeit` or `?ff`. No vod is required for a forfeit.\n"
+            race_str += "To submit a time, use the command `/submit <time> <vod>`\n"
+            race_str += "To forfeit, use the command `/forfeit` or `?ff`. No vod is required for a forfeit.\n"
 
-        race_str += "To spectate, use the command `?spectate` or `?spec`.\n\n"
+        race_str += "To spectate, use the command `/spectate` or `?spec`.\n\n"
         race_str += "GLHF to all the runners.\n\n"
         race_str = race_str + f"{self.seed}\n\n"
 
