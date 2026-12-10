@@ -802,8 +802,14 @@ class AsyncRaces(commands.Cog):
                     and race.start_time is not None
                     and race.start_time < current_time
                 ):
-                    await race.start_race()
-                    self._save_one(race)
+                    try:
+                        await race.start_race()
+                        self._save_one(race)
+                    except discord.NotFound as not_found:
+                        # If the race thread is not found, we log a warning and remove the race from active races.
+                        logging.warning("Race thread not found for race %s: %s", race.name, not_found)
+                        if not_found.code == 10003: # Unknown channel
+                            self.remove_race(race)
                 if (
                     race.is_started
                     and race.end_time is not None
