@@ -60,6 +60,16 @@ class AsyncRace:
         race.race_id = data["race_id"]
         race.race_thread = channel.get_thread(data["race_thread_id"])
         race.spoiler_thread = channel.get_thread(data["spoiler_thread_id"])
+
+        # It is possible the thread was deleted, so we should check if it exists and if not 
+        # report an error and then skip loading this race
+        if race.race_thread is None:
+            logging.error("Race thread for race {%s} does not exist", race.name)
+            return None
+        if race.spoiler_thread is None:
+            logging.error("Spoiler thread for race {%s} does not exist", race.name)
+            return None
+        
         race.seed = data["seed"]
         race.is_started = data["is_started"]
         race.is_finished = data["is_finished"]
