@@ -874,8 +874,13 @@ class AsyncRaces(commands.Cog):
         for k, v in temp.items():
             race_data = pickle.loads(v)
             logging.debug(race_data)
-            self.active_races[race_data["race_id"]] = await AsyncRace.from_dict(race_data, bot)
-            logging.debug(f"loaded race {self.active_races[race_data['race_id']]}")
+            race_obj = await AsyncRace.from_dict(race_data, bot)
+            if race_obj is None:
+                logging.error(f"Failed to load race with ID {race_data['race_id']}")
+                await self._send_error(f"Failed to load race with ID {race_data['race_id']}, name {race_data.get('name', 'unknown')}")
+            else:
+                self.active_races[race_data["race_id"]] = race_obj
+                logging.debug(f"loaded race {self.active_races[race_data['race_id']]}")
 
     def _save_one(self, race):
         logging.info(f"saving race {race.race_id}")
