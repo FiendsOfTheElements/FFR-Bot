@@ -197,8 +197,16 @@ class AsyncRaces(commands.Cog):
         del self.active_races[race.race_id]
         self._delete_one(race.race_id)
 
-    def is_async_race_crew_member(self, user):
-        return is_admin(user) or any(role.name in constants.adminroles + ["Race Crew Lead"] for role in user.roles)
+    def is_async_race_crew_member(self, user, channel):
+        if is_admin(user) or any(role.name in constants.adminroles + ["Race Crew Lead"] for role in user.roles):
+            return True
+        if channel.name == "challenge-async" and any(role.name == "challenge lead" for role in user.roles):
+            return True
+        if channel.name == "spoilers-async" and any(role.name == "spoilers lead" for role in user.roles):
+            return True
+        
+        return False
+        
 
     @app_commands.command(name="createasync", description="Create a new async race using a guided form")
     @app_commands.guild_only()
@@ -210,7 +218,7 @@ class AsyncRaces(commands.Cog):
         Shows a modal to guide the user through entering race details.
         """
         # Check admin permission first
-        if not self.is_async_race_crew_member(interaction.user):
+        if not self.is_async_race_crew_member(interaction.user, interaction.channel):
             await interaction.response.send_message("You do not have permission to create async races right now", ephemeral=True)
             return
         
